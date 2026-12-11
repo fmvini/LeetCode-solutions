@@ -1,25 +1,19 @@
-# Last updated: 26/09/2026, 21:47:20
+# Last updated: 11/12/2026, 01:49:25
 1class Solution:
 2    def isValid(self, s: str) -> bool:
 3        pilha = []
 4
 5        pares = {
-6            ')': '(',
-7            ']': '[',
-8            '}': '{'
+6            "]":"[",
+7            ")":"(",
+8            "}":"{"
 9        }
 10
-11        for caractere in s:
-12            if caractere in "([{":
-13                pilha.append(caractere)
-14
+11        for i in s:
+12            if i in pares:
+13                if not pilha or pilha.pop() != pares[i]:
+14                    return False
 15            else:
-16                if not pilha:
-17                    return False
-18
-19                if pilha[-1] != pares[caractere]:
-20                    return False
-21
-22                pilha.pop()
-23
-24        return len(pilha) == 0
+16                pilha.append(i)
+17
+18        return not pilha
